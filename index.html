@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online PDF Editor — PPC Analytics Lab</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      text-align: center;
+      margin: 0;
+      color: #243247;
+    }
+
+    header {
+      background: #16365c;
+      color: white;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 5px 25px #00000012;
+    }
+
+    button {
+      display: block;
+      width: 260px;
+      max-width: 100%;
+      margin: 15px auto;
+      padding: 15px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      background: #a0aec0;
+      cursor: default;
+    }
+
+    #status {
+      color: #15803d;
+      font-weight: bold;
+      padding: 20px;
+    }
+
+    footer {
+      padding: 20px;
+      color: #64748b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>Online PDF Editor</h2>
+</header>
+
+<div class="container">
+
+  <h1>Edit your PDF online</h1>
+
+  <p>Upload, edit and download PDF documents.</p>
+
+  <p>Training demo — no real files, accounts or payments.</p>
+
+  <button id="upload" onclick="trackStep('file_upload', this, 'signup')">
+    Simulate PDF Upload
+  </button>
+
+  <button id="signup" disabled onclick="trackStep('sign_up', this, 'checkout')">
+    Simulate Registration
+  </button>
+
+  <button id="checkout" disabled onclick="trackStep('begin_checkout', this, 'purchase')">
+    Start Checkout — $9.99
+  </button>
+
+  <button id="purchase" disabled onclick="completePurchase(this)">
+    Simulate Purchase — $9.99
+  </button>
+
+  <p id="status">Ready to start</p>
+
+</div>
+
+<footer>
+  PPC Analytics Lab | GA4 & GTM Training Project
+</footer>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function trackStep(eventName, button, nextId) {
+    window.dataLayer.push({
+      event: eventName,
+      test_mode: true
+    });
+
+    button.disabled = true;
+    document.getElementById(nextId).disabled = false;
+
+    document.getElementById('status').textContent =
+      'Event completed: ' + eventName;
+  }
+
+  function completePurchase(button) {
+    window.dataLayer.push({
+      event: 'purchase',
+      test_mode: true,
+      ecommerce: {
+        transaction_id: 'TEST-' + Date.now(),
+        value: 9.99,
+        currency: 'USD',
+        items: [{
+          item_id: 'pdf_subscription',
+          item_name: 'PDF Editor Subscription',
+          price: 9.99,
+          quantity: 1
+        }]
+      }
+    });
+
+    button.disabled = true;
+
+    document.getElementById('status').textContent =
+      'Test purchase completed successfully!';
+  }
+</script>
+
+</body>
+</html>
