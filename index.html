@@ -114,17 +114,34 @@
   window.dataLayer = window.dataLayer || [];
 
   function trackStep(eventName, button, nextId) {
-    window.dataLayer.push({
-      event: eventName,
-      test_mode: true
-    });
+    var eventData = {
+        event: eventName,
+        test_mode: true
+    };
+
+    if (eventName === 'begin_checkout') {
+        window.dataLayer.push({ ecommerce: null });
+
+        eventData.ecommerce = {
+            value: 9.99,
+            currency: 'USD',
+            items: [{
+                item_id: 'pdf_subscription',
+                item_name: 'PDF Editor Subscription',
+                price: 9.99,
+                quantity: 1
+            }]
+        };
+    }
+
+    window.dataLayer.push(eventData);
 
     button.disabled = true;
     document.getElementById(nextId).disabled = false;
 
     document.getElementById('status').textContent =
-      'Event completed: ' + eventName;
-  }
+        'Event completed: ' + eventName;
+}
 
   function completePurchase(button) {
     window.dataLayer.push({
